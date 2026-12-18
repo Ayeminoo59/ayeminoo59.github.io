@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aye Min Oo — Software Developer</title>
+<meta name="description" content="Software projects by Aye Min Oo, a Business IT graduate in Yangon. Explore study partner matching and an interactive stock planner.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#101416;color:#f4f4ec;font:17px/1.55 system-ui,sans-serif;--lime:#c4ff79;--line:#394042}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--lime)}nav,footer,.row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}nav,footer{padding:25px 0;font-size:15px}nav b,footer b{margin-right:auto;color:var(--lime);letter-spacing:2px}header,article,section{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;border-top:1px solid var(--line);padding:64px 0}header{padding:80px 0}small,label{font:13px/1.6 monospace;letter-spacing:1px;color:var(--lime)}h1,h2,h3{line-height:1.04;letter-spacing:-.055em;margin:18px 0}h1{font-size:clamp(52px,7.9vw,106px)}h2{font-size:clamp(38px,5vw,62px)}h3{font-size:26px}p{color:#bcc5c6;max-width:53ch}strong{color:var(--lime)}.btn{display:inline-block;background:var(--lime);color:#101416;padding:13px 21px;border-radius:40px;font-weight:650}.btn:hover{background:white;color:black}.row{margin-top:30px}canvas{width:100%;aspect-ratio:1.15;display:block}aside{background:#1c2326;border-radius:22px;padding:clamp(20px,3vw,38px)}summary{cursor:pointer;color:var(--lime)}input{width:100%;accent-color:var(--lime);margin:12px 0 21px}output{float:right;color:white}#result{display:block;font-size:22px}footer{border-top:1px solid var(--line)}@media(max-width:760px){header,article,section{grid-template-columns:1fr;gap:30px;padding:42px 0}nav,footer{gap:14px;font-size:14px}canvas{max-width:340px;margin:auto}h1{font-size:15vw}}
+</style>
+<nav><b>AMO.</b><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↘</a></nav>
+<header><div><small>● OPEN TO REMOTE INTERNSHIPS</small><h1>Aye Min Oo<strong>.</strong></h1><h3>Software developer in Yangon</h3><p>I build web tools that help people make decisions, from finding a study partner to knowing how much stock to order.</p><div class="row"><a class="btn" href="#work">Explore my work ↓</a><a href="https://github.com/Ayeminoo59">GitHub ↗</a></div></div><canvas width="1150" height="1000" aria-hidden="true"></canvas></header>
+<main id="work">
+<article><div><small>01 / ACADEMIC PROJECT · TEAM LEAD</small><h2>SCOPE</h2><h3>Finding a study partner</h3><p>Two students can take the same course and still never find a time to meet. I led the team from requirements to prototype and designed the matching algorithm around both course choice and available time.</p><small>Python · Flask · SQLAlchemy · SQLite</small></div>
+<aside><small>MATCHING LOGIC / EXAMPLE</small><h3>Monday, 4–6 pm</h3><p>You study databases and web development. Both candidates take the same two classes.</p><b>Lin · 4–6 pm</b><p style="background:#c4ff79;height:10px;border-radius:9px"></p><b>May · 5–7 pm</b><p style="background:#80bfff;height:10px;border-radius:9px;width:50%"></p><details><summary>Why does Lin rank first?</summary><p>Lin shares two hours with you and May shares one. SCOPE first filters out students with no shared courses, then combines course similarity with schedule overlap.</p></details></aside></article>
+<article><div><small>02 / INTERACTIVE DEMO</small><h2>Stock planner</h2><p>How much cash stays on the shelf when a phone shop buys extra stock? Adjust the starting inventory and demand to see the trade-off.</p><p>Assumes each phone costs 3 million MMK and no deliveries arrive during the month.</p><small>JavaScript · HTML · CSS</small></div>
+<aside><label>Starting phones <output id="a"></output><input type="range" min="0" max="40" value="20" id="stock"></label><label>Monthly demand <output id="b"></output><input type="range" min="0" max="40" value="13" id="demand"></label><strong id="result" aria-live="polite"></strong></aside></article>
+<section id="about"><div><small>03 / BACKGROUND</small><h2>Business meets code.</h2></div><div><h3>Business Information Technology</h3>University of Lancashire<p>I’ve worked with remote teammates to fix bugs and build features for freelance projects. My training also covers Python, C++, Excel, Tableau and SAP Analytics Cloud.</p></div></section></main>
+<footer id="contact"><b>GET IN TOUCH</b><a href="https://www.linkedin.com/in/aye-minoo-12a30a454/">LinkedIn ↗</a><a href="https://github.com/Ayeminoo59">GitHub ↗</a><a href="#">Top ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+const s=+el('stock').value,d=+el('demand').value;
+el('a').value=s;el('b').value=d;
+el('result').textContent=s>d?(s-d)+' left · '+3*(s-d)+' million MMK in stock':s<d?(d-s)+' unfilled orders':'All demand met · 0 left';
+}
+document.addEventListener('input',update);update();
+const ctx=document.querySelector('canvas').getContext('2d');
+ctx.translate(575,500);ctx.rotate(-.42);
+for(let i=0;i<88;i++){
+let t=i/87;ctx.beginPath();ctx.ellipse(285*Math.cos(t*6.28),125*Math.sin(t*6.28),178,290,t*3.14,0,7);ctx.lineWidth=2.6;ctx.strokeStyle='hsl('+(82+125*t)+',90%,72%)';ctx.stroke()
+}
+</script></html>
