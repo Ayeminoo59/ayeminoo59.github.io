@@ -6,19 +6,19 @@
 <meta name="theme-color" content="#0d1516">
 <title>Aye Min Oo — AI Engineer · Sana Health AI</title>
 <meta name="description" content="Aye Min Oo builds bilingual AI applications in Python and JavaScript. Explore Sana Health AI, its retrieval tests and its offline design.">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=sana8">
+<script defer src="site.js?v=sana8"></script>
 </head>
 <body id="top">
 <a href="#work" class="skip">Skip to work</a>
 <nav class="row wrap" aria-label="Primary"><a class="brand" href="#top">AMO<span>.</span></a>
-<div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="Aye_Min_Oo_CV.pdf">CV ↗</a></div>
+<div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="Aye_Min_Oo_CV.pdf?v=sana8">CV ↗</a></div>
 <a class="contact" href="#contact">Contact ↘</a></nav>
 <header class="wrap">
 <div class="intro"><div class="tag"><i></i> Available for remote internships</div>
 <h1>Aye Min Oo<span>.</span></h1>
 <h2>AI Engineer</h2>
-<p>I build AI tools in Burmese and English. My latest project, Sana, helps people find a health guide even when their connection drops.</p>
+<p>I build bilingual search tools and test how they fail. For Sana, I built a retrieval pipeline that runs on a cloud CPU or directly on a phone.</p>
 <div class="actions"><a class="btn" href="#work">Explore Sana <b>↓</b></a><a class="line" href="https://github.com/Ayeminoo59">GitHub ↗</a></div></div>
 <div class="art" aria-hidden="true"><canvas width="1080" height="880"></canvas><div class="legend"><span>01 &nbsp; CLOUD</span><span>02 &nbsp; DEVICE</span></div></div>
 </header>
@@ -27,8 +27,8 @@
 <div class="sectionhead row"><span>01 / Featured project</span><span>March 2026 — present</span></div>
 <div class="grid">
 <div><h2>Sana Health AI</h2>
-<h3>One question, two ways to find an answer.</h3>
-<p>I started with a design for rural Myanmar. A phone might have enough signal to send a question in the morning and none by the afternoon. I wanted the same five digestive health guides to work in both situations.</p>
+<h3>The same guides, with or without a signal.</h3>
+<p>I started with a design for rural Myanmar. A phone might have enough signal to send a question in the morning and none by the afternoon. I wanted the same eight digestive health guides to work in both situations.</p>
 <p>I built an installable web app with a local diary. Users choose whether to send a question to FastAPI or keep it on their device. The model selects an existing passage, and the app checks its source before showing it.</p>
 <div class="actions"><a class="btn" href="https://ayeminoo59.github.io/sana_health_web/#ask">Try Sana ↗</a><a class="line" href="https://github.com/Ayeminoo59/sana_health_web">Source code ↗</a></div>
 </div>
@@ -39,23 +39,35 @@
 <small>Heartburn before bed</small>
 <ol id="steps" aria-live="polite">
 <li><b>FastAPI</b><span>Check the question and language.</span></li>
-<li><b>Qdrant</b><span>Match heartburn and bedtime across 11 features.</span></li>
-<li><b>SmolLM2 135M</b><span>Select from the matching passages on a CPU.</span></li>
+<li><b>Qdrant</b><span>Match heartburn and bedtime across 14 features.</span></li>
+<li><b>SmolLM2 135M</b><span>Return the index of a passage. The browser checks the reply.</span></li>
 </ol>
 <div class="row result"><b>Passage 41</b><a href="https://www.nhs.uk/conditions/heartburn-and-acid-reflux/">NHS source ↗</a></div>
 </div>
 </div>
 <div class="grid learn">
-<div><div class="tag">Engineering decisions</div>
-<h3>Why restrict the model?</h3>
-<p>I built a retrieval-augmented generation (RAG) pipeline. A small model can invent details, so the cloud model returns a passage number. The browser checks the ID, text and URL. If the check fails, it shows a labelled search result.</p>
-<p>For the example above, filtering leaves a single candidate. The choice matters more when several passages match.</p>
+<div><div class="tag">Retrieval design</div>
+<h3>What should the model decide?</h3>
+<p>I built a retrieval-augmented generation (RAG) pipeline with eight topic features and six question types. FastAPI sends a 14-value vector to Qdrant. The browser uses the same rules in JavaScript.</p>
+<p>SmolLM2 picks a passage by number. I check the ID, text and source URL in the browser. If the reply fails that check, the app labels the local search result. For the bedtime example, just one passage survives filtering.</p>
 </div>
-<div><div class="tag">Evaluation / 20 test cases</div>
-<h3>Two false alarms</h3>
-<p>Both the API and the browser matched 18 of 20 expected results. A question about green tea and a Burmese question about the colour green both triggered the warning rule.</p>
-<p>The test checks routing and passage retrieval. It bypasses the model and cannot measure clinical safety.</p>
+<div><div class="tag">Evaluation / 20 fixed cases</div>
+<h3>Two false alarms, one rule</h3>
+<p>Green tea and a Burmese question about the colour green both triggered an urgent warning. I narrowed the rule to look for context and added tests for green vomit in both languages.</p>
+<p>Both search paths went from <strong>18/20 to 20/20</strong> on the same inputs. The checks cover routing and passage retrieval. They skip model selection and cannot establish clinical safety.</p>
 <a class="line" href="https://github.com/Ayeminoo59/sana_health_web/tree/main/evaluation">Inspect the test cases ↗</a></div></div>
+<div class="fieldnotes" id="debugging">
+<div class="tag">Debugging on real devices · December 2026</div>
+<h3>The model was saved. Why wouldn’t it start?</h3>
+<p>A WebKit test passed, but Safari on a Mac still showed the download button. I isolated startup on a small test page and found the error <code>Memory64 is not enabled</code>. I switched to wasm32 and made the page check the cached engine before starting its worker.</p>
+<div class="findings">
+<div><strong>271 MB → 92 MB</strong><p>I switched the browser model from 360M to 135M parameters. Each of the 22 parts has a checksum, so an interrupted download can resume.</p></div>
+<div><strong>0 parts fetched on retry</strong><p>I forced startup to fail, disconnected the browser and restarted from saved files. With one part missing, the next download fetched only that part.</p></div>
+<div><strong>5 → 8 guides</strong><p>A Burmese query used a zero in place of a similar letter. I fixed that spelling in both search paths and added guides for soft stool, bloating and indigestion.</p></div>
+</div>
+<p>On Mac Safari, the saved model answered a sample question about indigestion. The app showed the on-device model label and the matching NHS source.</p>
+<a class="line" href="https://github.com/Ayeminoo59/sana_health_web/blob/main/docs/2026-12-20-fixes.md">Read the fixes and repeat the tests ↗</a>
+</div>
 <div class="history grid">
 <a href="https://github.com/Ayeminoo59/sana_health_web/blob/main/docs/design/original/workflow.png"><img src="workflow.png" loading="lazy" width="2288" height="1380" alt="The original two-column diagram showing online and offline processing"></a>
 <div><div class="tag">From the archive / March 2026</div><h3>From sketch to working app</h3>
@@ -70,7 +82,7 @@
 <section class="wrap block" id="about"><div class="sectionhead row"><span>03 / About me</span><span>Yangon, Myanmar</span></div>
 <div class="grid"><div><h2>Aye Min Oo</h2><p>I studied Business Information Technology at the University of Lancashire. I have also worked with remote teammates to debug software and deliver features for clients.</p>
 <p>I'm looking for an AI engineering internship where I can work on retrieval, model evaluation and Python APIs.</p>
-<a class="line" href="Aye_Min_Oo_CV.pdf" download>Download CV ↓</a></div>
+<a class="line" href="Aye_Min_Oo_CV.pdf?v=sana8" download>Download CV ↓</a></div>
 <div class="skills"><h3>Tools I use</h3>
 <dl><dt>AI</dt><dd>RAG, Qdrant, llama.cpp, SmolLM2, WebAssembly</dd><dt>Backend</dt><dd>Python, FastAPI, Flask, MySQL, SQLite</dd><dt>Delivery</dt><dd>JavaScript, service workers, Docker, Git</dd></dl>
 <details><summary>Certifications &amp; training</summary><ul><li>IT Passport Examination · ITPEC</li><li>Programming in Python and C++</li><li>SAP Analytics Cloud · ASEAN Data Science Explorers 2023</li><li>Data Management · Excel and Tableau · Tech Veda</li><li>Effective Time Management · Master Union</li></ul></details></div></div></section>

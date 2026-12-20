@@ -2,7 +2,7 @@ const steps = document.querySelector('#steps')
 const original = steps.innerHTML
 const local = `<li><b>Browser</b><span>Keep the question on this device.</span></li>
 <li><b>Local vector search</b><span>Score the same guide passages in JavaScript.</span></li>
-<li><b>SmolLM2 360M</b><span>Use the optional model or show guide search.</span></li>`
+<li><b>SmolLM2 135M</b><span>Use the saved 92 MB model or show guide search.</span></li>`
 const buttons = document.querySelectorAll('.switch button')
 for (const button of buttons) {
   button.onclick = () => {
