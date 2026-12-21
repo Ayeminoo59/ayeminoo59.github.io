@@ -93,3 +93,6 @@ footer .row{font-size:15px;border-top:1px solid #10231d55;padding-top:25px}
 .findings strong{font-size:clamp(18px,1.7vw,23px);letter-spacing:-.03em}
 .findings p{margin:10px 0 0;font-size:16px}
 @media(max-width:800px){.findings{grid-template-columns:1fr;gap:22px}.fieldnotes{margin-top:36px}.fieldnotes .line{font-size:14px}}
+
+header h2{font-size:clamp(30px,4.4vw,57px);text-wrap:balance}
+@media(max-width:800px){header h2{font-size:clamp(25px,8vw,49px)}}
